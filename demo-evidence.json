@@ -1,0 +1,49 @@
+{
+  "note": "Read-only verification drill against a real Stellar testnet payment already on-ledger (Horizon). Local demo submission POST is blocked by this environment's egress gate; owner reruns `python3 paidproof.py demo` to mint a fresh self-owned tx hash before submitting.",
+  "network": "testnet",
+  "tx_hash": "13e4e651bdd506667f1459721f12c053b88e3b80928b08a8f898b98fdffc994a",
+  "explorer": "https://stellar.expert/explorer/testnet/tx/13e4e651bdd506667f1459721f12c053b88e3b80928b08a8f898b98fdffc994a",
+  "invoice": {
+    "destination": "GDCBYVG64LWVCNTFLWNILUE6IAZ6YUHGYUPY3R2DT5MI54QG362G6YT5",
+    "amount": "140.0000000",
+    "asset": "XLM",
+    "memo": "hello"
+  },
+  "verdict_correct_invoice": {
+    "tx_hash": "13e4e651bdd506667f1459721f12c053b88e3b80928b08a8f898b98fdffc994a",
+    "network": "testnet",
+    "deliver": true,
+    "ledger": 6451731,
+    "created_at": "2026-12-26T10:51:55Z",
+    "fee_charged_stroops": "100",
+    "checks": [
+      {
+        "name": "settled",
+        "passed": true,
+        "detail": "successful=True ledger=6451731"
+      },
+      {
+        "name": "destination",
+        "passed": true,
+        "detail": "1 payment op(s) to GDCBYVG6\u2026"
+      },
+      {
+        "name": "asset",
+        "passed": true,
+        "detail": "expected XLM"
+      },
+      {
+        "name": "amount",
+        "passed": true,
+        "detail": "paid 140.0000000 vs invoiced 140.0000000 XLM"
+      },
+      {
+        "name": "memo",
+        "passed": true,
+        "detail": "memo='hello' expected='hello'"
+      }
+    ]
+  },
+  "verdict_tampered_invoice_deliver": false,
+  "friendbot_funding_tx_created_this_session": "04974be30a207619be87c79f3ff72ad394859786ee0142f8e83d8380cd9dfd24"
+}
